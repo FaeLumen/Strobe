@@ -1,0 +1,29 @@
+<html>
+  <body style="margin:0; background:transparent;">
+    <div id="strobe"></div>
+  </body>
+  <style>
+    :root {
+      --alpha: 0.45;   /* brightness of the lights */
+      --speed: 0.18s;  /* strobe speed */
+    }
+    #strobe {
+      position: fixed;
+      inset: 0;
+      pointer-events: none; /* clicks pass through */
+      background: red;
+      mix-blend-mode: screen; /* looks like light instead of solid color */
+      animation: rainbow var(--speed) infinite;
+    }
+    @keyframes rainbow {
+      0%   { background: rgba(255,0,0,var(--alpha)); }     /* red */
+      14%  { background: rgba(255,165,0,var(--alpha)); }   /* orange */
+      28%  { background: rgba(255,255,0,var(--alpha)); }   /* yellow */
+      42%  { background: rgba(0,255,0,var(--alpha)); }     /* green */
+      57%  { background: rgba(0,255,255,var(--alpha)); }   /* cyan */
+      71%  { background: rgba(0,0,255,var(--alpha)); }     /* blue */
+      85%  { background: rgba(128,0,255,var(--alpha)); }   /* violet */
+      100% { background: rgba(255,0,0,var(--alpha)); }     /* back to red */
+    }
+  </style>
+</html>
